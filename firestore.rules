@@ -1,8 +1,13 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Secure-by-default. Do not enable production data access until
-    // workspace membership and role checks are implemented and tested.
+    // Each Google account owns one private workspace. No public access and
+    // no client-side ability to read another account's wedding data.
+    match /workspaces/{workspaceId}/data/{documentId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == workspaceId
+        && documentId == 'main';
+    }
     match /{document=**} {
       allow read, write: if false;
     }
