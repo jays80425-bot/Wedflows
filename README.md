@@ -2,33 +2,44 @@
 
 **Every Wedding. Perfectly in Sync.** A mobile-first wedding operations workspace for families and professional planners.
 
-## Current build
-- Responsive wedding command-centre dashboard.
-- Events, tasks, guest list, vendors and budget modules.
-- Create/edit/delete core records with browser-local demo persistence.
-- Family/planner workspace switcher and role-oriented navigation.
-- Firebase app/auth/Firestore initialisation scaffold.
+## Current milestone: interactive frontend foundation
 
-> The current starter runs in local demo mode until Firebase credentials and production security rules are configured. Do not enter real guest personal or payment data in demo mode.
+- Responsive dashboard and mobile navigation.
+- Events, tasks, guest list, vendors and budget views.
+- Add/delete events, tasks, guests and vendors.
+- Mark tasks complete.
+- Search guest list.
+- Browser-local persistence for the demo.
+- Export wedding demo data as JSON.
+- Firebase SDK configuration scaffold is present, but authentication and cloud sync are not yet connected.
+
+> **Demo-mode warning:** This build stores sample and entered data in the current browser only. It is not multi-user, cloud-backed or suitable for real guest personal data or financial records. Do not enter sensitive real wedding information yet.
 
 ## Run locally
+
 ```bash
 npm install
-cp .env.example .env.local
-# Fill in Firebase web-app values if you have a Firebase project; otherwise demo mode works.
 npm run dev
 ```
 
-## Build
+Open the local URL printed by Vite.
+
+## Production build
+
 ```bash
 npm run build
 ```
 
-## Next implementation milestones
-1. Firebase Auth, membership model and Firestore security rules.
-2. Multi-wedding planner workspace and secure invitations.
-3. Guest QR portal with public-field allowlisting.
-4. Capacitor Android/iOS shells, push notifications and production QA.
+## Next milestones
 
-## Data model direction
-`users`, `workspaces`, `weddings/{weddingId}/{members,events,tasks,guests,vendors,expenses}`. All production reads/writes must enforce workspace membership and role permissions in Firestore Security Rules; UI checks alone are not security.
+1. Firebase Auth and verified user sessions.
+2. Firestore workspace membership, family/planner roles and secure invitations.
+3. Cloud-backed events, tasks, guests, vendors and expenses.
+4. QR guest portal with explicit public-field allowlisting.
+5. Planner multi-wedding dashboard.
+6. Capacitor Android/iOS packaging and push notifications.
+7. Independent security and privacy testing.
+
+## Security
+
+The included Firestore rules are deny-all by default. Do not loosen them until membership and role checks have been implemented and tested. UI visibility is not an authorization boundary.
