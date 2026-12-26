@@ -5,7 +5,9 @@ const config: CapacitorConfig = {
   appName: 'WedFlow',
   webDir: 'dist',
   bundledWebRuntime: false,
-  server: { androidScheme: 'https' },
+  server: {
+    androidScheme: 'https'
+  }
 };
 
 export default config;
