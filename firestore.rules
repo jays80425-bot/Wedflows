@@ -52,7 +52,7 @@ service cloud.firestore {
     }
 
     match /workspaces/{workspaceId}/members/{memberId} {
-      allow read: if isOwner(workspaceId) || (signedIn() && request.auth.uid == memberId);
+      allow read: if isOwner(workspaceId) || isActiveMember(workspaceId);
       allow create: if (
         isOwner(workspaceId)
         && memberId == request.auth.uid
