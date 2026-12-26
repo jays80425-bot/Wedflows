@@ -2,14 +2,18 @@ import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
+// Firebase Web configuration. These values identify the project; access is
+// protected by Firebase Authentication and Firestore Security Rules.
 const config = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: 'AIzaSyBqzFmRlUUk8ZLARHiFMntqrXZsxdcmEmA',
+  authDomain: 'wedflows.firebaseapp.com',
+  projectId: 'wedflows',
+  storageBucket: 'wedflows.firebasestorage.app',
+  messagingSenderId: '556648489258',
+  appId: '1:556648489258:web:9f7efee5bfdf7a01ac7e53',
+  measurementId: 'G-BRR3B5K81Q',
 };
+
 export const firebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId);
 export const firebaseApp = firebaseConfigured ? (getApps()[0] ?? initializeApp(config)) : null;
 export const auth = firebaseApp ? getAuth(firebaseApp) : null;
