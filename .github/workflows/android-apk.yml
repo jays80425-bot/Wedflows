@@ -11,6 +11,7 @@ on:
       - 'package-lock.json'
       - 'capacitor.config.ts'
       - 'vite.config.ts'
+      - 'google-services.json'
       - '.github/workflows/android-apk.yml'
 
 jobs:
