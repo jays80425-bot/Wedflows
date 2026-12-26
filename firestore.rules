@@ -1,13 +1,99 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each Google account owns one private workspace. No public access and
-    // no client-side ability to read another account's wedding data.
-    match /workspaces/{workspaceId}/data/{documentId} {
-      allow read, create, update, delete: if request.auth != null
-        && request.auth.uid == workspaceId
-        && documentId == 'main';
+    function signedIn() {
+      return request.auth != null;
     }
+
+    function isOwner(workspaceId) {
+      return signedIn() && request.auth.uid == workspaceId;
+    }
+
+    function memberPath(workspaceId, uid) {
+      return /databases/$(database)/documents/workspaces/$(workspaceId)/members/$(uid);
+    }
+
+    function isActiveMember(workspaceId) {
+      return signedIn()
+        && exists(memberPath(workspaceId, request.auth.uid))
+        && get(memberPath(workspaceId, request.auth.uid)).data.status == 'active';
+    }
+
+    function memberRole(workspaceId) {
+      return get(memberPath(workspaceId, request.auth.uid)).data.role;
+    }
+
+    function validInvite(inviteId, workspaceId, memberId) {
+      let invitePath = /databases/$(database)/documents/workspaceInvites/$(inviteId);
+      return signedIn()
+        && memberId == request.auth.uid
+        && exists(invitePath)
+        && get(invitePath).data.workspaceId == workspaceId
+        && get(invitePath).data.status == 'pending'
+        && get(invitePath).data.email == request.auth.token.email
+        && get(invitePath).data.role == request.resource.data.role;
+    }
+
+    match /workspaces/{workspaceId}/data/{documentId} {
+      allow read: if documentId == 'main' && (isOwner(workspaceId) || isActiveMember(workspaceId));
+      allow create: if documentId == 'main' && isOwner(workspaceId);
+      allow update: if documentId == 'main' && (
+        isOwner(workspaceId)
+        || (isActiveMember(workspaceId)
+          && memberRole(workspaceId) == 'planner'
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['events', 'tasks', 'vendors', 'budget', 'updatedAt']))
+        || (isActiveMember(workspaceId)
+          && memberRole(workspaceId) == 'family'
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['events', 'tasks', 'guests', 'updatedAt']))
+      );
+      allow delete: if documentId == 'main' && isOwner(workspaceId);
+    }
+
+    match /workspaces/{workspaceId}/members/{memberId} {
+      allow read: if isOwner(workspaceId) || (signedIn() && request.auth.uid == memberId);
+      allow create: if (
+        isOwner(workspaceId)
+        && memberId == request.auth.uid
+        && request.resource.data.role == 'owner'
+        && request.resource.data.status == 'active'
+      ) || (
+        validInvite(request.resource.data.inviteId, workspaceId, memberId)
+        && request.resource.data.status == 'active'
+      );
+      allow update, delete: if isOwner(workspaceId);
+    }
+
+    match /workspaceInvites/{inviteId} {
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.workspaceId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.email is string
+        && request.resource.data.role in ['family', 'planner']
+        && isOwner(request.auth.uid);
+      allow get, list: if signedIn()
+        && (resource.data.createdBy == request.auth.uid
+          || resource.data.email == request.auth.token.email);
+      allow update: if signedIn()
+        && resource.data.status == 'pending'
+        && resource.data.email == request.auth.token.email
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'acceptedBy', 'acceptedAt'])
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.acceptedBy == request.auth.uid;
+      allow delete: if signedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /users/{uid}/workspace/{documentId} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/workspaces/$(request.resource.data.workspaceId)/members/$(uid));
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
