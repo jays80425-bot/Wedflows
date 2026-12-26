@@ -1,1 +1,39 @@
-{}
+{
+  "project_info": {
+    "project_number": "556648489258",
+    "project_id": "wedflows",
+    "storage_bucket": "wedflows.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556648489258:android:b740bb50305f9a03ac7e53",
+        "android_client_info": {
+          "package_name": "com.wedflow.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "556648489258-k3t876cpk37248n6hae8vmq3dvp8j7j4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChQw_t_uu7Er1ag4qE3fUfFBK58TR05S4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "556648489258-k3t876cpk37248n6hae8vmq3dvp8j7j4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
