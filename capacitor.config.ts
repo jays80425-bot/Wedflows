@@ -5,12 +5,6 @@ const config: CapacitorConfig = {
   appName: 'WedFlow',
   webDir: 'dist',
   bundledWebRuntime: false,
-  plugins: {
-    FirebaseAuthentication: {
-      skipNativeAuth: true,
-      providers: ["google.com"]
-    }
-  },
   server: {
     androidScheme: 'https'
   }
