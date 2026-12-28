@@ -4,3 +4,50 @@
 
 
 .team-invite{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,.7fr) auto;gap:12px;align-items:end;margin:20px 0}.team-invite label{display:grid;gap:7px;font-size:10px;color:#817971;font-weight:700}.team-invite input,.team-invite select,.invite-result input{height:40px;border:1px solid #e9e5df;border-radius:8px;padding:0 10px;font-size:11px;background:#fff;min-width:0}.team-invite button{height:40px;white-space:nowrap}.invite-result{display:grid;gap:9px;background:#faf7f3;border:1px solid #eee7df;border-radius:10px;padding:14px;margin:16px 0}.invite-result b,.team-list h3{font:500 16px 'Playfair Display';margin:0}.invite-result small{font-size:10px;color:#92877e;line-height:1.5}.invite-result button{justify-self:start}.team-list{margin-top:24px}.team-list h3{margin-bottom:8px}@media(max-width:740px){.team-invite{grid-template-columns:1fr}.team-invite button{width:100%}}
+
+/* WedFlow visual refresh */
+:root{--wf-ink:#252d38;--wf-muted:#77808b;--wf-line:#e8ebef;--wf-paper:#f5f6f8;--wf-accent:#9d655c;--wf-accent-dark:#805149}
+body{background:var(--wf-paper);color:var(--wf-ink)}
+.sidebar{background:#fbfcfd;border-right-color:var(--wf-line);box-shadow:2px 0 18px #202b3907}
+.mark{background:#f3e8e5;color:var(--wf-accent);border-radius:12px}
+.workspace{background:#f5f7f9;border-color:var(--wf-line);border-radius:12px}
+nav button{border-radius:10px;min-height:43px}
+nav button.selected{background:#f2e9e6;color:var(--wf-accent-dark)}
+.side-setting:hover,nav button:hover{background:#f2f4f6}
+header{background:#ffffffeb;border-bottom-color:var(--wf-line)}
+.content{max-width:1400px;padding-top:32px}
+.heading h1{font-size:34px;color:#202936;letter-spacing:-.6px}
+.heading p{color:var(--wf-muted)}
+.hero{background:linear-gradient(112deg,#273544 0%,#394b5a 62%,#75665e 100%);border-radius:17px;box-shadow:0 12px 30px #26374618}
+.hero h2{font-size:42px}
+.date-card{background:#ffffff12;border-color:#ffffff45;border-radius:13px}
+.stats{gap:14px}
+.stat,.panel{border-color:var(--wf-line);border-radius:14px;box-shadow:0 3px 12px #26374606}
+.stat{padding:17px 18px}
+.stat-top{color:#66717d}
+.stat-top i{background:#f3eeeb;color:var(--wf-accent)}
+.stat>b{color:#283340;font-family:'DM Sans',sans-serif;font-size:25px;font-weight:700;letter-spacing:-.6px}
+.stat>small,.row-copy small,.muted{color:#89929c}
+.panel{padding:21px}
+.panel-head h3{font-family:'DM Sans',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.2px;color:#293542}
+.event,.task,.manage-row{border-top-color:#eef0f2}
+.event-date{background:#f4eeeb;color:var(--wf-accent);border-radius:10px}
+.primary{background:var(--wf-accent);border-color:var(--wf-accent);border-radius:9px;box-shadow:0 3px 8px #9d655c20}
+.primary:hover{background:var(--wf-accent-dark)}
+.light,.cancel{border-color:#e3e7eb;border-radius:9px;background:#fff}
+.search{border-color:#e5e9ed;border-radius:10px}
+.bar{background:#edf0f2}
+.bar i{background:linear-gradient(90deg,#9d655c,#c59b7b)}
+.settings-row{display:flex;align-items:center;gap:13px;padding:14px 2px;border-top:1px solid #eef0f2}
+.settings-icon{width:36px;height:36px;border-radius:10px;background:#f3eeeb;color:var(--wf-accent);display:grid;place-items:center}
+.settings-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mobile-nav{display:none}
+@media(max-width:740px){
+.content{padding:21px 14px 100px}header{height:60px}.heading{margin-bottom:18px}.heading h1{font-size:27px}
+.hero{min-height:185px;padding:22px 18px;border-radius:15px}.hero h2{font-size:29px}
+.stats{gap:9px}.stat{padding:13px}.stat>b{font-size:21px}.panel{padding:16px;margin-bottom:12px}.panel-head h3{font-size:15px}
+.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:0;right:0;bottom:0;z-index:8;padding:8px 5px max(8px,env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #e6e9ed;box-shadow:0 -5px 22px #2637460b}
+.mobile-nav button{border:0;background:none;color:#8a929b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;font-size:9px;font-weight:600}
+.mobile-nav button.active{color:var(--wf-accent)}.mobile-nav button.active svg{stroke-width:2.5}.toast{bottom:82px}
+}
+@media(max-width:390px){.mobile-nav button{font-size:8px}.hero h2{font-size:26px}}
