@@ -4,9 +4,26 @@ const config: CapacitorConfig = {
   appId: 'com.wedflow.app',
   appName: 'WedFlow',
   webDir: 'dist',
-  bundledWebRuntime: false,
+  backgroundColor: '#f8f6f2',
   server: {
     androidScheme: 'https'
+  },
+  android: {
+    allowMixedContent: false,
+    webContentsDebuggingEnabled: true
+  },
+  plugins: {
+    SplashScreen: {
+      launchShowDuration: 1500,
+      launchAutoHide: true,
+      backgroundColor: '#f8f6f2',
+      showSpinner: false
+    },
+    StatusBar: {
+      overlaysWebView: false,
+      style: 'DARK',
+      backgroundColor: '#f8f6f2'
+    }
   }
 };
 
