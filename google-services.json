@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "556648489258-nkrr9oo723rdbcc6d2aelgv5p521iifo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wedflow.app",
+            "certificate_hash": "711f72a7f4c9e97343955360bbe346acbb2cbf1c"
+          }
+        },
+        {
           "client_id": "556648489258-k3t876cpk37248n6hae8vmq3dvp8j7j4.apps.googleusercontent.com",
           "client_type": 3
         }
