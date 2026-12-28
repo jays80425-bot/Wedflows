@@ -1,5 +1,6 @@
 import { initializeApp, getApps } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { getAuth, initializeAuth, indexedDBLocalPersistence } from 'firebase/auth';
+import { Capacitor } from '@capacitor/core';
 import { getFirestore } from 'firebase/firestore';
 
 // Firebase Web configuration. These values identify the project; access is
@@ -16,5 +17,9 @@ const config = {
 
 export const firebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId);
 export const firebaseApp = firebaseConfigured ? (getApps()[0] ?? initializeApp(config)) : null;
-export const auth = firebaseApp ? getAuth(firebaseApp) : null;
+export const auth = firebaseApp
+  ? (Capacitor.isNativePlatform()
+      ? initializeAuth(firebaseApp, { persistence: indexedDBLocalPersistence })
+      : getAuth(firebaseApp))
+  : null;
 export const db = firebaseApp ? getFirestore(firebaseApp) : null;
